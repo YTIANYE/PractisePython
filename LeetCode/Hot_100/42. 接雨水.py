@@ -23,6 +23,7 @@ n == height.length
 0 <= height[i] <= 105
 """
 
+# 官方题解：双指针
 class Solution_0:
     def trap(self, height: List[int]) -> int:
         left, right = 0, len(height) - 1
@@ -42,7 +43,7 @@ class Solution_0:
                 right -= 1  # 从右往左
         return res 
 
-
+# 官方题解：左右遍历 + 动态规划
 class Solution_1:
     def trap(self, height: List[int]) -> int:
         res = 0 
@@ -59,6 +60,7 @@ class Solution_1:
             res += min(left_max[i], right_max[i]) - height[i]
         return res 
 
+# 官方题解：单调栈
 class Solution_2:
     def trap(self, height: List[int]) -> int:
         res = 0 
