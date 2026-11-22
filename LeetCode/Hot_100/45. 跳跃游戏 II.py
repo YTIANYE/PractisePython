@@ -32,12 +32,14 @@ i + j < n
 class Solution:
     def jump(self, nums: List[int]) -> int:
         n = len(nums)
-        right = 0
+        INF = float('inf')
+        dp = [INF] * n
+        dp[0] = 0
         for i in range(n):
-            if i <= right:
-                right = max(right, i + nums[i]) # 最大右边界
-                
-        return minsteps[-1]
+            reach = min(i + nums[i], n - 1)
+            for j in range(i + 1, reach + 1):
+                dp[j] = min(dp[j], dp[i] + 1)
+        return dp[-1]
 
 # 官方题解：贪心算法
 class Solution:
